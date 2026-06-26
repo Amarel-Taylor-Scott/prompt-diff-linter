@@ -1,0 +1,69 @@
+# Prompt Diff & Template Linter
+
+A tiny, dependency-free Python tool for comparing prompt templates. It detects
+added/removed placeholders, repeated sections, and templates that exceed a
+configurable token budget.
+
+## Features
+
+- **Placeholder diff** — compares `{name}` / `{{name}}` placeholders between
+  two templates.
+- **Duplicate section detection** — flags repeated multi-line blocks.
+- **Token budget check** — warns when a template exceeds a configurable word
+  budget.
+- **Standard library only** — no third-party dependencies.
+
+## Install
+
+No installation required. Just clone/copy the directory and run:
+
+```bash
+python3 prompt_diff_linter.py old.txt new.txt
+```
+
+## Usage
+
+### As a CLI
+
+```bash
+python3 prompt_diff_linter.py old_system_prompt.txt new_system_prompt.txt
+python3 prompt_diff_linter.py old.txt new.txt --budget 200
+python3 prompt_diff_linter.py old.txt new.txt --min-duplicate-lines 3
+```
+
+### As a library
+
+```python
+import prompt_diff_linter as pdl
+
+old = "You are {role}. Respond to {user}."
+new = "You are {role}. Respond to {customer} with {tone}."
+
+report = pdl.lint_template(old, new, budget=20)
+for issue in report["issues"]:
+    print(issue)
+```
+
+## Example output
+
+```text
+Issues found:
+  - Added placeholders: customer, tone
+  - Removed placeholders: user
+  - Token budget exceeded by 5 (budget=20, usage=25)
+
+Placeholder diff: {...}
+New template budget: {...}
+Duplicate sections: 0
+```
+
+## Tests
+
+```bash
+python3 -m pytest -q
+python3 -m unittest discover
+```
+
+## License
+
+MIT
