@@ -13,5 +13,8 @@ authors = [{ name = "Amarel Taylor Scott" }]
 keywords = ["llm", "agents", "ai", "cli"]
 dependencies = []
 
+[project.urls]
+Homepage = "https://github.com/Amarel-Taylor-Scott/prompt-diff-linter"
+
 [tool.setuptools]
 py-modules = ["prompt_diff_linter"]

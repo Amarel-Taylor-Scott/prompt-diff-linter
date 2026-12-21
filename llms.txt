@@ -1,0 +1,16 @@
+# prompt-diff-linter
+
+> Dependency-free Python CLI and library that diffs two prompt template revisions to flag added/removed placeholders, repeated multi-line sections, and token budget violations.
+
+## Entry Points
+
+- [README.md](README.md): Features, CLI flags, Python library API, example output, and ecosystem links.
+- [SKILL.md](SKILL.md): Agent skill guide, 0-100 analog confidence regression calibration (70% default usable floor), and verification commands.
+- [prompt_diff_linter.py](prompt_diff_linter.py): Pure-stdlib `extract_placeholders`, `diff_templates`, `find_duplicate_sections`, `check_budget`, `lint_template`, and CLI entry point.
+- [test_prompt_diff_linter.py](test_prompt_diff_linter.py): 17-test automated pytest suite.
+- [ATTRIBUTION_AND_PRIOR_ART.md](ATTRIBUTION_AND_PRIOR_ART.md): Prompt versioning and template-diff prior art references.
+
+## Related Open-Source & Free Hosted Resources
+
+- [20+ Zero-Signup Interactive Playgrounds](https://amarel-taylor-scott.github.io/playgrounds/): Browser-based 0-100 analog confidence, Computer-Use Set-of-Mark replay, and JCS verification studios.
+- [Teleion Labs Free Remote Org Brain](https://app.teleionlabs.com/start): Free OAuth 2.1 Vector + Graph MCP Org Brain for multi-agent workflows.
